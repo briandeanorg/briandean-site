@@ -95,10 +95,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <hr>
 
-<p align="center"><span id="year">2026</span> Brian Dean &middot; <a href="https://briandean.net/">briandean.net</a></p>
+<p align="center"><span id="year">2026</span> Brian Dean &middot; <a href="https://briandean.net/">briandean.net</a><span id="counter" hidden> &middot; <span id="count" title="Visitors"></span></span></p>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Classic hit counter. Each page load adds one, using the free Abacus counting service.
+fetch("https://abacus.jasoncameron.dev/hit/briandean.net/visits")
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    var digits = String(data.value).padStart(6, "0");
+    var count = document.getElementById("count");
+    count.setAttribute("aria-label", data.value + " visitors");
+    digits.split("").forEach(function (d) {
+      var box = document.createElement("span");
+      box.textContent = d;
+      box.setAttribute("aria-hidden", "true");
+      box.style.cssText = "display:inline-block; margin:0 1px; padding:0 3px; background:black; color:white; border:1px solid gray; font:bold 12px 'Courier New', monospace; vertical-align:middle";
+      count.appendChild(box);
+    });
+    document.getElementById("counter").hidden = false;
+  })
+  .catch(function () {});
 </script>
 
 </body>
